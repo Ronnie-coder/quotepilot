@@ -1,0 +1,25 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "quotepilot",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference binding OpenNext uses for caching; must match "name" above.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "quotepilot"
+		}
+	],
+	"images": {
+		// next/image optimisation through Cloudflare Images
+		"binding": "IMAGES"
+	}
+	// Secrets are added with `npx wrangler secret put NAME` and never stored in this file.
+	// NEXT_PUBLIC_* values are baked in at build time, so they must be set when running cf:deploy.
+	// No "triggers" / cron.
+}

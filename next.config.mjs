@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // jsPDF's optional add-ons, unused here (see src/stubs/empty.js).
+  turbopack: {
+    resolveAlias: {
+      html2canvas: './src/stubs/empty.js',
+      canvg: './src/stubs/empty.js',
+      dompurify: './src/stubs/empty.js',
+    },
+  },
   async redirects() {
     return [
       // Canonicalize Dashboard List
